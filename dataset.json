@@ -1,0 +1,22 @@
+[
+  {
+    "question": "What does corrective RAG do when retrieved documents are irrelevant?",
+    "reference": "It grades the retrieved documents, and if none are relevant it rewrites the query and retrieves again instead of answering from bad context."
+  },
+  {
+    "question": "Which pgvector index type is recommended for most production workloads and why?",
+    "reference": "HNSW, because it gives better speed-recall tradeoffs than IVFFlat and does not need to be trained on existing data."
+  },
+  {
+    "question": "What is faithfulness in RAG evaluation?",
+    "reference": "Whether every claim in the generated answer is supported by the retrieved context."
+  },
+  {
+    "question": "Why use hybrid search instead of dense vector search alone?",
+    "reference": "Dense search misses exact keyword matches such as IDs and rare terms, so combining it with keyword search like BM25 improves recall."
+  },
+  {
+    "question": "What is the capital of Australia?",
+    "reference": "The documents do not cover this, so the assistant should say it does not know."
+  }
+]

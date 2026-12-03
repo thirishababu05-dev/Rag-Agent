@@ -1,0 +1,17 @@
+services:  # Defines the services (containers) that Docker Compose should run
+  db:  # Names our database service as "db"
+    image: pgvector/pgvector:pg16  # Uses a PostgreSQL 16 image with the pgvector extension installed
+
+    environment:  # Provides configuration values to PostgreSQL when initializing the database
+      POSTGRES_USER: rag  # Creates a database user named "rag"
+      POSTGRES_PASSWORD: rag  # Sets the password for the "rag" user
+      POSTGRES_DB: rag  # Creates a database named "rag"
+
+    ports:  # Exposes the container's port to our local computer
+      - "5432:5432"  # Maps port 5432 on our PC to port 5432 inside the container so Python can connect through localhost:5432
+
+    volumes:  # Configures persistent storage for the database
+      - pgdata:/var/lib/postgresql/data  # Stores PostgreSQL data in the Docker volume "pgdata" so data survives container removal
+
+volumes:  # Declares Docker-managed volumes
+  pgdata:  # Creates/uses the named volume "pgdata" to persist database files
